@@ -44,7 +44,7 @@ $ python verify_gates.py
 [PASS] G1 glossary>=40 & four fields each
        entries=43; schema=['标准写法', '释义', '禁用写法', '示例句']
 [PASS] G2 prohibited>=30 & replacement+risk label each
-       terms=35; bad_labels=[]
+       terms=34; bad_labels=[]   ← first-run value; 35 after the fix round (section 0)
 [PASS] G3 five categories with correct+incorrect examples
        categories=['数字', '日期', '时间', '金额', '标点'] each_ok=[True, True, True, True, True]
 [PASS] G4 button limit==6 & title limit==20 (exact ints stated)
