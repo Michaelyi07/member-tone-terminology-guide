@@ -1,4 +1,4 @@
-# Verification Log — #2668 用词与格式规范（S4-BRAND-003）
+# Verification Log  用词与格式规范（S4-BRAND-003）
 
 > 修订：独立审查（0 BLOCKER / 2 MAJOR / 6 MINOR）修复后复检版本。术语表 43 条、禁用词表 35 词（审查后补「保证」行并修正计数口径）、日期格式统一按订单模板「YYYY 年 M 月 D 日」带空格、审查脚本内部标识符外置为 tables/client-words.txt。
 

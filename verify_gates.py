@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""verify_gates.py — per-gate verification for #2668 deliverable (all fictional).
+"""verify_gates.py — per-gate verification deliverable (all fictional).
 
 G1 glossary>=40 and four fields each
 G2 prohibited>=30, replacement+risk label each, label in allowed set
