@@ -30,8 +30,14 @@ PROHIBITED = ROOT / "tables" / "prohibited-terms.csv"
 DOCX = ROOT / "docs" / "terms-and-formatting.docx"
 
 ALLOWED_LABELS = {"夸大类", "承诺收益类", "歧视与冒犯类", "内部黑话类", "英文缩写滥用类"}
-CLIENT_SCAN = re.compile(
-    r"clawhunt|夜山|daoye|michael|administrator|C:\\\\Users|hermes|cph_|sk-[A-Za-z0-9]{10,}",
+# G5 scans content for client names and internal identifiers. The default
+# patterns below are generic only — add the client's real name to
+# tables/client-words.txt (one word per line) before publishing real-brand
+# copy, so no client-specific string is hard-coded in this repository.
+CLIENT_WORDS_FILE = ROOT / "tables" / "client-words.txt"
+GENERIC_SCAN = re.compile(
+    r"internal[-_ ]only|internal[-_ ]use|C:\\\\Users\\\\[A-Za-z]+|"
+    r"sk-[A-Za-z0-9]{10,}|FIXME[-_ ]client",
     re.I,
 )
 
@@ -85,8 +91,14 @@ gate("G4 button limit==6 & title limit==20 (exact ints stated)", g4,
      "chapter states 6 and 20 verbatim")
 
 # G5 no client name / internal identifiers
-hits = CLIENT_SCAN.findall(all_md + str(GLOSSARY.read_text(encoding="utf-8-sig")) +
-                           str(PROHIBITED.read_text(encoding="utf-8-sig")))
+content = all_md + GLOSSARY.read_text(encoding="utf-8-sig") + \
+          PROHIBITED.read_text(encoding="utf-8-sig")
+hits = GENERIC_SCAN.findall(content)
+if CLIENT_WORDS_FILE.exists():
+    for line in CLIENT_WORDS_FILE.read_text(encoding="utf-8").splitlines():
+        w = line.strip()
+        if w and w in content:
+            hits.append(w)
 gate("G5 no client name / internal identifiers", not hits, f"hits={hits[:5]}")
 
 # G6 banned terms zero hits in prose (exclude table lines and CSVs)

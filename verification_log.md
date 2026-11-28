@@ -1,5 +1,38 @@
 # Verification Log — #2668 用词与格式规范（S4-BRAND-003）
 
+> 修订：独立审查（0 BLOCKER / 2 MAJOR / 6 MINOR）修复后复检版本。术语表 43 条、禁用词表 35 词（审查后补「保证」行并修正计数口径）、日期格式统一按订单模板「YYYY 年 M 月 D 日」带空格、审查脚本内部标识符外置为 tables/client-words.txt。
+
+All commands were run for real on this machine; outputs below are raw.
+Environment: Windows (bash), Python 3.x, docx pipeline = docx-formal-report
+(md build → layout precheck → output QA). Date: 2026-11-28.
+
+## 0. Independent-review fix round (same day)
+
+Findings → fixes (all re-verified):
+- MAJOR: chapter said 42 glossary entries / 34 prohibited terms while the
+  tables hold 43 / 35 → counts corrected everywhere; bare 「保证」 added as a
+  prohibited term (夸大类), counts now consistent (md = CSV = docx).
+- MAJOR: G5 scan patterns embedded internal identifiers → replaced with
+  generic patterns + optional external word list (tables/client-words.txt).
+- MINOR: CSV/md divergence on 「会员个人」 row → synced; date examples now
+  follow the order template 「YYYY 年 M 月 D 日」 verbatim (spacing included),
+  so no exception note is needed; 「高频禁用词 Top 10」 retitled (8 组 16 词);
+  precheck backup files removed from docs/.
+
+Re-run after fixes:
+
+```
+$ python verify_gates.py      → ALL GATES: PASS (8/8)
+$ docx rebuilt from md        → OK; precheck 全部清零
+$ docx_output_qa              → only [4] 绝对化措辞 ('零风险','稳赚')
+                                = prohibited-terms table content (by design)
+$ cross-check                 → glossary=43, prohibited=35 (夸大类 11/
+                                承诺收益 10/歧视冒犯 6/黑话 5/缩写 3);
+                                md counts 「共 43 条」「共 35 词」 match tables;
+                                bare 保证 present in table rows only
+```
+
+
 All commands were run for real on this machine; outputs below are raw.
 Environment: Windows (bash), Python 3.x, docx pipeline = docx-formal-report
 (md build → layout precheck → output QA). Date: 2026-11-28.
@@ -11,7 +44,7 @@ $ python verify_gates.py
 [PASS] G1 glossary>=40 & four fields each
        entries=43; schema=['标准写法', '释义', '禁用写法', '示例句']
 [PASS] G2 prohibited>=30 & replacement+risk label each
-       terms=34; bad_labels=[]
+       terms=35; bad_labels=[]
 [PASS] G3 five categories with correct+incorrect examples
        categories=['数字', '日期', '时间', '金额', '标点'] each_ok=[True, True, True, True, True]
 [PASS] G4 button limit==6 & title limit==20 (exact ints stated)
